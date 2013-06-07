@@ -18,3 +18,7 @@ It happened to me quite a few times in the past and it seems that it is related 
 * https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1065434
 
 Sometimes the dev boxes I'm using are not able to `lxc-start` containers anymore. Most of the times it was an issue with the arguments I provided to it for customization or the *buggy kernel*. If you run into that, rollback your changes and try to `vagrant reload` the dev box. If it still doesn't work, please file a bug at the [issue tracker](https://github.com/fgrehm/vagrant-lxc/issues).
+
+## I'm using Eclipse to launch vagrant-lxc containers and I'm getting a "There was an error executing ["sudo", "lxc-version"]"
+
+See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
