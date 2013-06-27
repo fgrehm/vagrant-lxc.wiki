@@ -15,7 +15,7 @@ To run acceptance specs, you'll have to ssh into one of the [development boxes](
 bundle exec rake spec:acceptance
 ```
 
-### Installing the plugin from sources
+### Installing the plugin from source
 
 ```shell
 git clone git://github.com/fgrehm/vagrant-lxc.git
