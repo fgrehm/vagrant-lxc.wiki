@@ -15,6 +15,16 @@ To run acceptance specs, you'll have to ssh into one of the [development boxes](
 bundle exec rake spec:acceptance
 ```
 
+### Installing the plugin from sources
+
+```shell
+git clone git://github.com/fgrehm/vagrant-lxc.git
+cd vagrant-lxc
+bundle install
+bundle exec rake build
+vagrant plugin install pkg/vagrant-lxc-VERSION.gem
+```
+
 ## Using vagrant-lxc to develop itself
 
 Yes! The gem has been [bootstrapped](http://bit.ly/bootstrapping-compilers)
