@@ -1,6 +1,4 @@
-## Available boxes
-
-### V2 boxes
+## V2 boxes
 
 | LINK | DESCRIPTION |
 | ---  | ---         |
@@ -14,7 +12,7 @@
 *Please note that I'm currently using only the quantal x86_64 on a daily basis,
 and I've only done some basic testing with the others*
 
-### V3 boxes (for 0.4.0+)
+## V3 boxes (for 0.4.0+)
 
 *Coming soon...*
 
