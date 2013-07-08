@@ -16,6 +16,8 @@ and I've only done some basic testing with the others*
 
 *Coming soon...*
 
+*If you need Chef support on V3 boxes please use [vagrant-omnibus](https://github.com/schisamo/vagrant-omnibus)*
+
 ## Building your own
 
 Although the official documentation says it is only supported for VirtualBox environments, you can use the [`vagrant package`](http://docs.vagrantup.com/v2/cli/package.html) to export a `.box` file from an existing vagrant-lxc container.
