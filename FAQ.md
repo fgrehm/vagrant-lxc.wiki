@@ -1,5 +1,3 @@
-# FAQ
-
 ## How can I store container's rootfs on a separate partition?
 
 Before the 0.3.0 version of this plugin, there used to be a support for specifying the container's rootfs path from the Vagrantfile, on 0.3.0 this was removed as you can achieve the same effect by symlinking or mounting `/var/lib/lxc` on a separate partition.
