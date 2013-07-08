@@ -12,7 +12,7 @@
 *Please note that I'm currently using only the quantal x86_64 on a daily basis,
 and I've only done some basic testing with the others*
 
-## V3 boxes (for 0.4.0+)
+## V3 boxes (for unreleased 0.4.0+)
 
 *Coming soon...*
 
@@ -25,7 +25,7 @@ There is also a set of [rake tasks](https://github.com/fgrehm/vagrant-lxc/tree/m
 For example:
 
 ```
-CHEF=1 rake boxes:ubuntu:build:precise64
+CHEF=1 rake boxes:v3:ubuntu:build:precise64
 ```
 
 Will build a Ubuntu Precise x86_64 box with Chef pre-installed.
