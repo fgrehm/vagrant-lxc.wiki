@@ -18,9 +18,9 @@ and I've only done some basic testing with the others*
 
 ## Building your own
 
-There is a set of [rake tasks](tasks/boxes.rake) that you can use to build base
-boxes as needed. By default it won't include any provisioning tool and you can
-pick the ones you want by providing some environment variables.
+Although the official documentation says it is only supported for VirtualBox environments, you can use the [`vagrant package`](http://docs.vagrantup.com/v2/cli/package.html) to export a `.box` file from an existing vagrant-lxc container.
+
+There is also a set of [rake tasks](tasks/boxes.rake) that you can use to build base boxes as needed. By default it won't include any provisioning tool and you can pick the ones you want by providing some environment variables.
 
 For example:
 
