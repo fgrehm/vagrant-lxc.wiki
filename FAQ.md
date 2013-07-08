@@ -26,4 +26,4 @@ Please keep in mind that it won't work for *any* IP you pass in, please check [t
 
 ## How can I build a base box / container?
 
-Although the official documentation says it is only supported for VirtualBox environments, the [package command](http://docs.vagrantup.com/v2/cli/package.html) can be used to export a `.box` file and you can also build one from scratch. Detailed instructions on building boxes from scratch [will be written soon](https://github.com/fgrehm/vagrant-lxc/issues/67).
+See the [[Base boxes]] page of this wiki.
