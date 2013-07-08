@@ -3,7 +3,7 @@ Welcome to the vagrant-lxc wiki!
 * [[FAQ]]
 * [[Troubleshooting]]
 * [[Development]]
-* [Base boxes](wiki/FAQ#how-can-i-build-a-base-box--container)
+* [[Base boxes]]
 * [[Usage on Linode]]
 * [[Installation on Debian]]
 * Usage on Mac / Windows
