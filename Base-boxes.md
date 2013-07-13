@@ -1,3 +1,14 @@
+## V3 boxes (for unreleased 0.4.0+)
+
+| LINK | DESCRIPTION |
+| ---  | ---         |
+| [lxc-raring-amd64-2013-07-12.box](http://dl.dropbox.com/u/13510779/lxc-raring-amd64-2013-07-12.box) | Ubuntu 13.04 Raring x86_64 (Puppet 3.1.1) |
+| [lxc-quantal-amd64-2013-07-12.box](http://dl.dropbox.com/u/13510779/lxc-quantal-amd64-2013-07-12.box) | Ubuntu 12.10 Quantal x86_64 (Puppet 3.1.1) |
+| [lxc-precise-amd64-2013-07-12.box](http://dl.dropbox.com/u/13510779/lxc-precise-amd64-2013-07-12.box) | Ubuntu 12.04 Precise x86_64 (Puppet 3.1.1) |
+
+* *If you need Chef support on V3 boxes please use [vagrant-omnibus](https://github.com/schisamo/vagrant-omnibus)*
+* *If you need a Debian box, you'll need to [build from sources](#building-your-own)*
+
 ## V2 boxes
 
 | LINK | DESCRIPTION |
@@ -11,12 +22,6 @@
 
 *Please note that I'm currently using only the quantal x86_64 on a daily basis,
 and I've only done some basic testing with the others*
-
-## V3 boxes (for unreleased 0.4.0+)
-
-*Coming soon...*
-
-*If you need Chef support on V3 boxes please use [vagrant-omnibus](https://github.com/schisamo/vagrant-omnibus)*
 
 ## Building your own
 
