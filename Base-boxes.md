@@ -7,7 +7,7 @@
 | [lxc-precise-amd64-2013-07-12.box](http://dl.dropbox.com/u/13510779/lxc-precise-amd64-2013-07-12.box) | Ubuntu 12.04 Precise x86_64 (Puppet 3.1.1) |
 
 * *If you need Chef support on V3 boxes please use [vagrant-omnibus](https://github.com/schisamo/vagrant-omnibus)*
-* *If you need a Debian box, you'll need to [build from sources](#building-your-own)*
+* *If you need a Debian box, you'll need to [build from sources](Base-boxes#building-your-own)*
 
 ## V2 boxes
 
