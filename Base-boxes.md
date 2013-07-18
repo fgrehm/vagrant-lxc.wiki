@@ -1,4 +1,4 @@
-## V3 boxes (for unreleased [0.4.0+](https://github.com/fgrehm/vagrant-lxc/pull/108))
+## V3 boxes (for vagrant-lxc 0.4.0+)
 
 | LINK | DESCRIPTION |
 | ---  | ---         |
