@@ -29,10 +29,12 @@ Although the official documentation says it is only supported for VirtualBox env
 
 There is also a set of [rake tasks](https://github.com/fgrehm/vagrant-lxc/tree/master/tasks) that you can use to build base boxes as needed. By default it won't include any provisioning tool and you can pick the ones you want by providing some environment variables.
 
+You can find out more information about building base boxes on this [blog post](http://fabiorehm.com/blog/2013/07/18/crafting-your-own-vagrant-lxc-base-box/).
+
 For example:
 
 ```
-CHEF=1 rake boxes:v3:ubuntu:build:precise64
+PUPPET=1 rake boxes:v3:ubuntu:build:precise64
 ```
 
-Will build a Ubuntu Precise x86_64 box with Chef pre-installed.
+Will build a Ubuntu Precise x86_64 box with Puppet pre-installed.
