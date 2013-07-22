@@ -1,5 +1,3 @@
-# Troubleshooting
-
 In order to find out more about what's going on under the hood on vagrant, prepend `VAGRANT_LOG=debug` to your `vagrant` commands. For `lxc-start`s debugging set `LXC_START_LOG_FILE`:
 
 ```
