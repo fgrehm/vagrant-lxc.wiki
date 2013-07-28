@@ -34,7 +34,7 @@ You can find out more information about building base boxes on this [blog post](
 For example:
 
 ```
-PUPPET=1 rake boxes:v3:ubuntu:build:precise64
+PUPPET=1 rake boxes:ubuntu:build:precise64
 ```
 
 Will build a Ubuntu Precise x86_64 box with Puppet pre-installed.
