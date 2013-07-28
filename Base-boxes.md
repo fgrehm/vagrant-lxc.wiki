@@ -39,6 +39,11 @@ PUPPET=1 rake boxes:v3:ubuntu:build:precise64
 
 Will build a Ubuntu Precise x86_64 box with Puppet pre-installed.
 
-## Comunity contributed boxes / scripts
+## Community contributed boxes / scripts
+
+| LINK | DESCRIPTION |
+| ---  | ---         |
+| [lxc-squeeze64-puppet3-2013-07-27.box](https://dl.dropboxusercontent.com/u/67225617/lxc-vagrant/lxc-squeeze64-puppet3-2013-07-27.box) | Debian 6 Squeeze x86_64 (Puppet 3.2.3) |
+| [lxc-wheezy64-puppet3-2013-07-27.box](https://dl.dropboxusercontent.com/u/67225617/lxc-vagrant/lxc-wheezy64-puppet3-2013-07-27.box) | Debian 7 Squeeze x86_64 (Puppet 3.2.3) |
 
 *TODO: Add yours here :)*
