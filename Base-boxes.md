@@ -38,3 +38,7 @@ PUPPET=1 rake boxes:v3:ubuntu:build:precise64
 ```
 
 Will build a Ubuntu Precise x86_64 box with Puppet pre-installed.
+
+## Comunity contributed boxes / scripts
+
+*TODO: Add yours here :)*
