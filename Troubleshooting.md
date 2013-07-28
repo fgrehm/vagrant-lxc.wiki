@@ -1,10 +1,10 @@
-In order to find out more about what's going on under the hood on vagrant, prepend `VAGRANT_LOG=debug` to your `vagrant` commands. For `lxc-start`s debugging set `LXC_START_LOG_FILE`:
+In order to find out more about what's going on under the hood on vagrant, prepend `VAGRANT_LOG=debug` to your `vagrant` commands. For `lxc-start`s debugging set `LXC_START_LOG_FILE` and for `redir` debugging use `REDIR_LOG`:
 
 ```
-LXC_START_LOG_FILE=/tmp/lxc-start.log VAGRANT_LOG=debug vagrant up
+REDIR_LOG=1 LXC_START_LOG_FILE=/tmp/lxc-start.log VAGRANT_LOG=debug vagrant up
 ```
 
-This will output A LOT of information on your terminal and some useful information about `lxc-start` to `/tmp/lxc-start.log`.
+This will output A LOT of Vagrant debugging information on your terminal, `lxc-start` stuff to `/tmp/lxc-start.log` and `redir` related output to `/var/log/syslog`.
 
 
 ## I'm unable to restart containers!
