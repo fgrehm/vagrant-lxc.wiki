@@ -20,3 +20,7 @@ Sometimes the dev boxes I'm using are not able to `lxc-start` containers anymore
 ## I'm using Eclipse to launch vagrant-lxc containers and I'm getting a "There was an error executing ["sudo", "lxc-version"]"
 
 See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
+
+## Can't install software on containers!
+
+See [#94](https://github.com/fgrehm/vagrant-lxc/issues/94) for more information
