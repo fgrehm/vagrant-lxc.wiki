@@ -24,3 +24,7 @@ See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
 ## Can't install software on containers!
 
 This seems to be related to some `iptables` rules declared on hosts, see [#94](https://github.com/fgrehm/vagrant-lxc/issues/94#issuecomment-19504659) for more information
+
+## Can't use `ufw` on guest containers
+
+There seems to be an issue with Kernel module loading on vagrant-lxc boxes. See [#104](https://github.com/fgrehm/vagrant-lxc/issues/104) for more information
