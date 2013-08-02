@@ -1,5 +1,3 @@
-# Development
-
 If want to develop from your physical machine, just sing that same old song:
 
 ```shell
