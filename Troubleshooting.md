@@ -27,4 +27,4 @@ This seems to be related to some `iptables` rules declared on hosts, see [#94](h
 
 ## Can't use `ufw` on guest containers
 
-There seems to be an issue with Kernel module loading on vagrant-lxc boxes. See [#104](https://github.com/fgrehm/vagrant-lxc/issues/104) for more information
+There seems to be an issue with Kernel module loading on vagrant-lxc boxes. See [#104](https://github.com/fgrehm/vagrant-lxc/issues/104) and [this message](http://sourceforge.net/mailarchive/forum.php?thread_name=CAAeCd-Mchd9Ee_zEbUDC4W1MS%2B8kQxSeQ0ybGaidL2rP8w7A5Q%40mail.gmail.com&forum_name=lxc-users) on lxc-users mailing list for more information
