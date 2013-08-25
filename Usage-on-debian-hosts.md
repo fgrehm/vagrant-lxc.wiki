@@ -173,10 +173,14 @@ esac
 
 ```
 
+Add ```USE_LXC_BRIDGE="true"``` to /etc/default/lxc
+
 ```
 sudo chmod +x /etc/init.d/lxc-net
 sudo update-rc.d lxc-net start
 sudo /etc/init.d/lxc-net start
 ```
+
+
 
 Now you should be good to go, the init script creates the bridge, configures NAT on it and starts dnsmasq as the dhcp server (listening only on the bridge interface).
