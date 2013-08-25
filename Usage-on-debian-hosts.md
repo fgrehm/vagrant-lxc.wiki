@@ -8,7 +8,7 @@ deb http://http.debian.net/debian jessie main
 deb-src http://http.debian.net/debian jessie main
 ```
 
-To pin the lxc package to jesse, create /etc/apt/preference.d/lxc_jessie_pin:
+To pin the lxc package to jesse, create /etc/apt/preference.d/lxc_jessie_pin.pref:
 ```
 Package: *
 Pin: release n=jessie
