@@ -2,7 +2,7 @@ This guide assumes you are running wheezy.
 
 ## Installing lxc
 
-You have to install lxc from jessie, to do this create /etc/sources.list.d/jesse.list with the contents:
+You have to install lxc from jessie, to do this create /etc/sources.list.d/jessie.list with the contents:
 ```
 deb http://http.debian.net/debian jessie main
 deb-src http://http.debian.net/debian jessie main
