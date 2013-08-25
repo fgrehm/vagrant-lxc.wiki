@@ -21,7 +21,8 @@ Pin-Priority: 600
 
 Now you can install the packages:
 ```
-sudo apt-get install lxc redir bridge-utils
+sudo apt-get update
+sudo apt-get install -y lxc redir bridge-utils
 ```
 
 You have to add cgroups to /etc/fstab:
