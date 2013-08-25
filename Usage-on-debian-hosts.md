@@ -40,7 +40,11 @@ There are two ways to set this up depending on whether you want you containers o
 
 ### Bridging to your host LAN/WAN
 
+Refer to the [Debian wiki](https://wiki.debian.org/LXC/SimpleBridge)
+
 ### NAT
+
+This setup copies Ubuntu's convenvience wrappers added to their lxc package over debian's configuration.
 
 Install dnsmasq:
 ```
@@ -171,3 +175,5 @@ sudo chmod +x /etc/init.d/lxc-net
 sudo update-rc.d lxc-net start
 sudo /etc/init.d/lxc-net start
 ```
+
+Now you should be good to go, the init script creates the bridge, configures NAT on it and starts dnsmasq as the dhcp server (listening only on the bridge interface).
