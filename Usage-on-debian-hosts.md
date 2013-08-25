@@ -36,11 +36,13 @@ sudo mount /sys/fs/cgroup
 
 ## Network configuration
 
-There are two ways to set this up depending on whether you want you containers on the same network as the host machine or on a private NAT'ed network
+There are two ways to set this up depending on whether you want you containers on the same network as the host machine or on a private NAT'ed network.
 
 ### Bridging to your host LAN/WAN
 
 Refer to the [Debian wiki](https://wiki.debian.org/LXC/SimpleBridge), substituting lxcbr0 for br0.
+
+If you have a dhcp server on the interface you added to the bridge you are good to go.
 
 ### NAT
 
