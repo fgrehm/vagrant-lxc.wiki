@@ -40,7 +40,7 @@ There are two ways to set this up depending on whether you want you containers o
 
 ### Bridging to your host LAN/WAN
 
-Refer to the [Debian wiki](https://wiki.debian.org/LXC/SimpleBridge)
+Refer to the [Debian wiki](https://wiki.debian.org/LXC/SimpleBridge), substituting lxcbr0 for br0.
 
 ### NAT
 
