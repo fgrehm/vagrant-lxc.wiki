@@ -10,7 +10,7 @@ I don't have any plans to support it and will behave as a "normal" synced folder
 
 ## How can I set a static IP for the container?
 
-At some point [Vagrant's network configurations will be supported](https://github.com/fgrehm/vagrant-lxc/issues/31), for now you can [use the provider block](https://github.com/fgrehm/vagrant-lxc#advanced-configuration) like:
+At some point [Vagrant's network configurations will be supported](https://github.com/fgrehm/vagrant-lxc/issues/120), for now you can [use the provider block](https://github.com/fgrehm/vagrant-lxc#advanced-configuration) like:
 
 ```ruby
 Vagrant.configure("2") do |config|
