@@ -1,14 +1,14 @@
-This guide assumes you are running wheezy.
+This guide assumes you are running wheezy and was tested using [this](https://downloads.sourceforge.net/project/vagrantdebianboxes/debianwheezy.box?r=&ts=1374688209&use_mirror=heanet) VirtualBox VM
 
 ## Installing lxc
 
-You have to install lxc from jessie, to do this create /etc/sources.list.d/jessie.list with the contents:
+You have to install lxc from jessie, to do this create `/etc/apt/sources.list.d/jessie.list` with the contents:
 ```
 deb http://http.debian.net/debian jessie main
 deb-src http://http.debian.net/debian jessie main
 ```
 
-To pin the lxc package to jesse, create /etc/apt/preference.d/lxc_jessie_pin.pref:
+To pin the lxc package to jesse, create `/etc/apt/preferences.d/lxc_jessie_pin.pref`:
 ```
 Package: *
 Pin: release n=jessie
@@ -17,12 +17,16 @@ Pin-Priority: 100
 Package: lxc
 Pin: release n=jessie
 Pin-Priority: 600
+
+Package: libc6
+Pin: release n=jessie
+Pin-Priority: 600
 ```
 
 Now you can install the packages:
 ```
 sudo apt-get update
-sudo apt-get install -y lxc redir bridge-utils
+sudo apt-get install -y lxc redir bridge-utils libc6
 ```
 
 You have to add cgroups to /etc/fstab:
@@ -30,7 +34,7 @@ You have to add cgroups to /etc/fstab:
 none        /sys/fs/cgroup        cgroup        defaults    0    0
 ```
 
-The mount it:
+Then mount it:
 ```
 sudo mount /sys/fs/cgroup
 ```
@@ -47,14 +51,14 @@ If you have a dhcp server on the interface you added to the bridge you are good 
 
 ### NAT
 
-This setup copies Ubuntu's convenvience wrappers added to their lxc package over debian's configuration.
+This setup copies Ubuntu's convenience wrappers added to their lxc package over debian's configuration.
 
 Install dnsmasq:
 ```
 sudo apt-get install -y dnsmasq
 ```
 
-Configure dnsmasq to disable listening on lxc bridge, add the following contents to /etc/dnsmasq.d/lxc:
+Configure dnsmasq to disable listening on lxc bridge, add the following contents to `/etc/dnsmasq.d/lxc`:
 ```
 bind-interfaces
 except-interface=lxcbr0
@@ -64,7 +68,7 @@ except-interface=lxcbr0
 sudo /etc/init.d/dnsmasq restart
 ```
 
-Create an init script to configure lxc network in /etc/init.d/lxc-net with the contents:
+Create an init script to configure lxc network in `/etc/init.d/lxc-net` with the contents:
 ```
 #!/bin/sh
 
@@ -173,14 +177,12 @@ esac
 
 ```
 
-Add ```USE_LXC_BRIDGE="true"``` to /etc/default/lxc
+Add ```USE_LXC_BRIDGE="true"``` to `/etc/default/lxc`
 
 ```
 sudo chmod +x /etc/init.d/lxc-net
 sudo update-rc.d lxc-net start
 sudo /etc/init.d/lxc-net start
 ```
-
-
 
 Now you should be good to go, the init script creates the bridge, configures NAT on it and starts dnsmasq as the dhcp server (listening only on the bridge interface).
