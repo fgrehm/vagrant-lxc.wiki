@@ -25,19 +25,7 @@ and I've only done some basic testing with the others*
 
 ## Building your own
 
-Although the official documentation says it is only supported for VirtualBox environments, you can use the [`vagrant package`](http://docs.vagrantup.com/v2/cli/package.html) to export a `.box` file from an existing vagrant-lxc container.
-
-There is also a set of [rake tasks](https://github.com/fgrehm/vagrant-lxc/tree/master/tasks) that you can use to build base boxes as needed. By default it won't include any provisioning tool and you can pick the ones you want by providing some environment variables.
-
-You can find out more information about building base boxes on this [blog post](http://fabiorehm.com/blog/2013/07/18/crafting-your-own-vagrant-lxc-base-box/).
-
-For example:
-
-```
-PUPPET=1 rake boxes:ubuntu:build:precise64
-```
-
-Will build a Ubuntu Precise x86_64 box with Puppet pre-installed.
+Please have a look at [`BOXES.md`](https://github.com/fgrehm/vagrant-lxc/tree/master/BOXES.md) for more info.
 
 ## Community contributed boxes / scripts
 
