@@ -1,6 +1,6 @@
 | LINK | DESCRIPTION |
 | ---  | ---         |
-| http://bit.ly/vagrant-lxc-raring64-2013-09-28 | Ubuntu 13.04 Raring x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-raring64-2013-09-28- | Ubuntu 13.04 Raring x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-raring64-2013-07-12 | Ubuntu 13.04 Raring x86_64 (Puppet 3.2.2) |
 | http://bit.ly/vagrant-lxc-quantal64-2013-09-28 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-quantal64-2013-07-12 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.2.2) |
