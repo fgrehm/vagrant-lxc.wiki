@@ -27,3 +27,8 @@ Please keep in mind that it won't work for *any* IP you pass in, please check [t
 ## How can I build a base box / container?
 
 See the [[Base boxes]] page of this wiki.
+
+
+## I'm having trouble with [Berkshelf](https://github.com/RiotGames/berkshelf) / [librarian-chef](https://github.com/applicationsonline/librarian-chef)!
+
+Unfortunately it is an issue with [Berkshelf](https://github.com/RiotGames/berkshelf/pull/525) and [librarian](https://github.com/applicationsonline/librarian/issues/151) which causes provisioning to fail.
