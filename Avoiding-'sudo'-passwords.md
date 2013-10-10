@@ -10,6 +10,8 @@ disabling tty_tickets: execute `sudo visudo` and add the following line:
      Defaults   !tty_tickets
 ```
 
+## Using a wrapper script + NOPASSWD
+
 Another option is to use a really dumb **AND INSECURE** Ruby wrapper script like the one below and add
 a `NOPASSWD` entry to our `/etc/sudoers` file:
 
