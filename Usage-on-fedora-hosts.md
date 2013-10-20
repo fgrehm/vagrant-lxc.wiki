@@ -14,7 +14,7 @@
  
  Use service files from: [Arch related issue](https://github.com/fgrehm/vagrant-lxc/issues/109)
  
- I had to modify the user under dnsmasq runs on *lxc-dhcp.service*.
+ I had to modify the user under which dnsmasq runs on *lxc-dhcp.service*.
 
    `$ sudo systemctl enable lxc-dhcp.service`
 
