@@ -2,9 +2,9 @@
 
 * Versions:
  
- Fedora 20 x86_64
- Vagrant 1.3.4
- Vagrant-LXC 0.6.3
+1. Fedora 20 x86_64
+2. Vagrant 1.3.4
+3. Vagrant-LXC 0.6.3
 
 * Install lxc and redir:
 
