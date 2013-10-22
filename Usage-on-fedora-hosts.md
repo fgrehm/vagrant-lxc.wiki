@@ -53,6 +53,10 @@ ExecStart=/sbin/dnsmasq \
 [Install]
 WantedBy=default.target
 ```
+* Enable lxc-dhcp.service
+```    
+$ sudo systemctl enable lxc-dhcp.service
+```
 
 Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/vagrant-lxc/issues/109#issuecomment-21274392
 
