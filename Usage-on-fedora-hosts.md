@@ -35,7 +35,7 @@ ExecStop=/sbin/brctl delbr lxcbr0
 * */etc/systemd/system/lxc-dhcp.service*
 ```
 [Unit]
-Requires=lxc-net.service
+Requires=lxc-network.service
 Requires=sys-devices-virtual-net-lxcbr0.device
 After=sys-devices-virtual-net-lxcbr0.device
 
