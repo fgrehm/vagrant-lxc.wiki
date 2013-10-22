@@ -75,7 +75,7 @@ Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/va
      * Priority: 0 (Change it to fit your needs)
      * Args: -p udp --dport bootpc -j CHECKSUM --checksum-fill
 
-*NOTE*: The last step of adding a rule is only needed if running Debian (or other distros) with ancient DHCP clients.
+**NOTE**: The last step of adding a rule is only needed if running Debian (or other distros) with ancient DHCP clients.
 
 ## Final step
 
