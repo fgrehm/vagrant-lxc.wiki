@@ -1,27 +1,78 @@
 # ONLY TESTED ON FEDORA 20
 
-* Versions:
+## Versions:
  
-1. Fedora 20 x86_64
-2. Vagrant 1.3.4
-3. Vagrant-LXC 0.6.3
+* Fedora 20 x86_64
+* Vagrant 1.3.4
+* Vagrant-LXC 0.6.3
 
-* Install lxc and redir:
+## Install lxc and redir:
 
-    `$ sudo yum install lxc redir`
+    $ sudo yum install lxc redir
 
-* Configure systemd for lxc networking
- 
- Use service files from: [Arch related issue](https://github.com/fgrehm/vagrant-lxc/issues/109)
- 
- I had to modify the user under which dnsmasq runs on *lxc-dhcp.service*.
+## Configure systemd for lxc networking
 
-   `$ sudo systemctl enable lxc-dhcp.service`
+* */etc/systemd/system/lxc-net.service*
+```
+[Unit]
+Description=Bridge interface for LXC Containers
 
-* Configure firewalld
+[Service]
+Type=oneshot
 
- If running as desktop, open firewall UI, switch to *permanent* configuration and add *lxcbr0* to *trusted* zone on *Interfaces* tab.
+# Bring up bridge interface
+ExecStart=/sbin/brctl addbr lxcbr0
+ExecStart=/sbin/ip address add 192.168.150.1/24 dev lxcbr0
+ExecStart=/sbin/ip link set lxcbr0 up
 
-* Final step
+RemainAfterExit=yes
 
- Reboot or re/start services manually, *end*.
+# Bring bridge interface down
+ExecStop=/sbin/ip link set lxcbr0 down
+ExecStop=/sbin/brctl delbr lxcbr0
+```
+
+* */etc/systemd/system/lxc-dhcp.service*
+```
+[Unit]
+Requires=lxc-network.service
+Requires=sys-devices-virtual-net-lxcbr0.device
+After=sys-devices-virtual-net-lxcbr0.device
+
+[Service]
+ExecStart=/sbin/dnsmasq \
+            --dhcp-leasefile=/var/run/lxc-dnsmasq.leases \
+            --user=qemu \
+            --group=qemu \
+            --keep-in-foreground \
+            --listen-address=192.168.150.1 \
+            --except-interface=lo \
+            --bind-interfaces \
+            --dhcp-range=192.168.150.2,192.168.150.254
+
+[Install]
+WantedBy=default.target
+```
+
+Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/vagrant-lxc/issues/109#issuecomment-21274392
+
+## Configure firewalld
+
+1. Open *firewall* application.
+2. Switch to *permanent* configuration mode.
+3. On public zone:
+  * Enable masquerading.
+4. On trusted zone:
+  * Add *lxcbr0* to interfaces tab.
+  * On top tab *Direct Configuration* add the following rule:
+     * ipv: ipv4
+     * table: mangle
+     * Chain: POSTROUTING
+     * Priority: 0 (Change it to fit your needs)
+     * Args: -p udp --dport bootpc -j CHECKSUM --checksum-fill
+
+*NOTE*: The last step of adding a rule is only needed if running Debian (or other distros) with ancient DHCP clients.
+
+## Final step
+
+* Reboot :-)
