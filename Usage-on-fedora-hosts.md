@@ -58,7 +58,7 @@ WantedBy=default.target
 $ sudo systemctl enable lxc-dhcp.service
 ```
 
-Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/vagrant-lxc/issues/109#issuecomment-21274392
+Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/vagrant-lxc/issues/109#issuecomment-21274392)
 
 ## Configure firewalld
 
