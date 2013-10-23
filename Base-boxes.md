@@ -1,11 +1,26 @@
 | LINK | DESCRIPTION |
 | ---  | ---         |
+| http://bit.ly/vagrant-lxc-saucy64-2013-10-23 | Ubuntu 13.10 Saucy x86_64 (Puppet 3.?.?) |
+| http://bit.ly/vagrant-lxc-raring64-2013-10-23 | Ubuntu 13.04 Raring x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-quantal64-2013-10-23 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-precise64-2013-10-23 | Ubuntu 12.04 Precise x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-squeeze64-2013-10-23 | Debian 6 Squeeze x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-wheezy64-2013-10-23 | Debian 7 Wheezy x86_64 (Puppet 3.?.?, Chef ?.?.?) |
+| http://bit.ly/vagrant-lxc-sid64-2013-10-23 | Debian Sid x86_64 (Puppet 3.?.?) |
+
+
+## Deprecated boxes
+
+| LINK | DESCRIPTION |
+| ---- | ----------- |
 | http://bit.ly/vagrant-lxc-raring64-2013-09-28- | Ubuntu 13.04 Raring x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-raring64-2013-07-12 | Ubuntu 13.04 Raring x86_64 (Puppet 3.2.2) |
 | http://bit.ly/vagrant-lxc-quantal64-2013-09-28 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-quantal64-2013-07-12 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.2.2) |
 | http://bit.ly/vagrant-lxc-precise64-2013-09-28 | Ubuntu 12.04 Precise x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-precise64-2013-07-12 | Ubuntu 12.04 Precise x86_64 (Puppet 3.2.2) |
+
+_These boxes will not be available after December 2014_
 
 ## Building your own
 
