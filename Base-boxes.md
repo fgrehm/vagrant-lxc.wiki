@@ -34,6 +34,6 @@ Please have a look at [`BOXES.md`](https://github.com/fgrehm/vagrant-lxc/tree/ma
 | [lxc-wheezy-amd64-2013-07-29.box](https://dl.dropboxusercontent.com/u/67225617/lxc-vagrant/lxc-wheezy-amd64-2013-07-29.box) | Debian 7 Wheezy x86_64 (Puppet 3.2.3) |
 | [vagrant-lxc-precise-i386-2013-09-22.box](https://dl.dropboxusercontent.com/s/6ogb9ie8kqljhex/vagrant-lxc-precise-i386-2013-09-22.box) | Ubuntu 12.04 Precise i386 (Chef 11.6.0) |
 | [lxc-centos-6.4-2013-10-24](https://dl.dropboxusercontent.com/s/eukkxp5mp2l5h53/lxc-centos6.4-2013-10-24.box) | [CentOS 6.4 (Puppet 3.3.1)](https://github.com/BashtonLtd/centos-vagrant-lxc) |
-| [vagrant-lxc-openmandriva2013.0-x86_64-2013-10-21.box](http://bit.ly/1eN5S6c) | Openmandriva2013.0 x86_64 |
+| [vagrant-lxc-openmandriva2013.0-x86_64-2013-10-21.box](http://bit.ly/vagrant-lxc-openmandriva2013-0-x86_64-2013-10-21) | Openmandriva2013.0 x86_64 |
 
 *TODO: Add yours here :)*
