@@ -1,5 +1,7 @@
 **DISCLAIMER**: ONLY TESTED ON FEDORA 20
 
+_There is a known issue with SSH for some base boxes, please keep an eye on [GH-171](https://github.com/fgrehm/vagrant-lxc/issues/171) for the latest information_
+
 ## Versions:
  
 * Fedora 20 x86_64
