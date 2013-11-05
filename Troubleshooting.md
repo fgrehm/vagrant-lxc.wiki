@@ -6,6 +6,12 @@ REDIR_LOG=1 LXC_START_LOG_FILE=/tmp/lxc-start.log VAGRANT_LOG=debug vagrant up
 
 This will output A LOT of Vagrant debugging information on your terminal, `lxc-start` stuff to `/tmp/lxc-start.log` and `redir` related output to `/var/log/syslog`.
 
+Another way of investigating what's going on under the hood and tracking down if the problem is on vagrant-lxc or with your setup is to start the container on the foreground with plain old `lxc-start`. So given that you have a vm called `db` on your `Vagrantfile`, you can run the command below and have a look at the output:
+
+```
+lxc-start -n $(cat .vagrant/machines/db/lxc/id)
+```
+
 
 ## I'm unable to restart containers!
 
