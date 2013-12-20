@@ -94,12 +94,6 @@ This method doesn't require creating an additional bridge and dnsmasq configurat
     sudo yum install libvirt-daemon
     sudo systemctl start libvirtd
 
-### Configure firewalld to put libvirt adapters in the "trusted" zone
-
-    sudo firewall-cmd --zone=trusted --add-source=192.168.122.0/24 --permanent
-
-This allows DHCP to reach dnsmasq, and allows packets to flow onto the network. It will be masqueraded automatically, assuming you haven't modified the configuration of your default libvirt bridge. (I'm not sure why this is actually necessary, since clearly VMs running on libvirt don't need this explicit firewall configuration.)
-
 ### Add snippet to Vagrantfile to override default in @fgrehm's base boxes
 
     config.vm.provider :lxc do |vm|
