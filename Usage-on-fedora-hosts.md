@@ -94,8 +94,10 @@ This method doesn't require creating an additional bridge and dnsmasq configurat
     sudo yum install libvirt-daemon
     sudo systemctl start libvirtd
 
-### Add snippet to Vagrantfile to override default in @fgrehm's base boxes
+### Add snippet to `Vagrantfile` to override default in @fgrehm's base boxes
 
     config.vm.provider :lxc do |vm|
         vm.customize 'network.link', 'virbr0'
     end
+
+_PROTIP: You can add that snippet to your `$HOME/.vagrant.d/Vagrantfile` so all vagrant-lxc machines you use have it configured properly_
