@@ -70,6 +70,7 @@ Credits for systemd configuration go to [@riccieri](https://github.com/fgrehm/va
 2. Switch to *permanent* configuration mode.
 3. On public zone:
   * Enable masquerading.
+  * Enable DHCP in services
 4. On trusted zone:
   * Add *lxcbr0* to interfaces tab.
   * On top tab *Direct Configuration* add the following rule:
