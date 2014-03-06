@@ -45,3 +45,46 @@ end
 
 If you want to set the `sudo_wrapper` globally, just add the code above to your
 `~/.vagrant.d/Vagrantfile`.
+
+## Creating a sudoers file (experimental)
+
+Another option is to create a new `sudo` policy that allows the user to execute commands required by vagrant-lxc. To do so, create the `lxc-sudoers.sh` script:
+
+```bash
+#!/bin/bash
+
+if [ "$(id -u)" != "0" ]; then
+    echo "You should run this script as root (sudo)."
+    exit 1
+fi
+
+echo "# lxc
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-ls, /usr/bin/lxc-info, /usr/bin/lxc-attach
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/which lxc-*
+
+# vagrant-lxc (startup)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cat /var/lib/lxc/*, /bin/mkdir -p /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c sed -e '*' -ibak /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c echo '*' >> /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-start -d --name *
+
+# vagrant-lxc (create)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -f $HOME/.vagrant.d/boxes/* -- --tarball $HOME/.vagrant.d/boxes/* --auth-key *
+
+# vagrant-lxc (shutdown & destroy)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm -rf /var/lib/lxc/*/rootfs/tmp/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-shutdown --name *
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-destroy --name *" > /etc/sudoers.d/vagrant-lxc
+
+chmod 440 /etc/sudoers.d/vagrant-lxc
+```
+
+Make the script executable then run it :
+
+```
+chmod a+x lxc-sudoers.sh
+sudo ./lxc-sudoers.sh
+```
