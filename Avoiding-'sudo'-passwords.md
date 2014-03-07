@@ -48,7 +48,7 @@ If you want to set the `sudo_wrapper` globally, just add the code above to your
 
 ## Creating a sudoers file (experimental)
 
-Another option is to create a new `sudo` policy that allows the user to execute commands required by vagrant-lxc. To do so, create the `lxc-sudoers.sh` script:
+Another option is to create a new `sudo` policy that allows your user to execute commands required by vagrant-lxc. To do so, create the `lxc-sudoers.sh` script:
 
 ```bash
 #!/bin/bash
@@ -70,8 +70,11 @@ $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-start -d --name *
 
 # vagrant-lxc (create)
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/share/lxc/templates/*
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/share/lxc/templates/*
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/share/lxc/*
 $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -f $HOME/.vagrant.d/boxes/* -- --tarball $HOME/.vagrant.d/boxes/* --auth-key *
 
 # vagrant-lxc (shutdown & destroy)
@@ -82,9 +85,11 @@ $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-destroy --name *" > /etc/sudoers.
 chmod 440 /etc/sudoers.d/vagrant-lxc
 ```
 
-Make the script executable then run it :
+Make the script executable and run it:
 
 ```
 chmod a+x lxc-sudoers.sh
 sudo ./lxc-sudoers.sh
 ```
+
+_Eventually this process will be automated by a vagrant-lxc specific command, keep an eye on this [issue]() for updates_
