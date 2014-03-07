@@ -80,6 +80,7 @@ $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -f $
 # vagrant-lxc (shutdown & destroy)
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/rm -rf /var/lib/lxc/*/rootfs/tmp/*
 $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-shutdown --name *
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-stop --name *
 $SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-destroy --name *" > /etc/sudoers.d/vagrant-lxc
 
 chmod 440 /etc/sudoers.d/vagrant-lxc
