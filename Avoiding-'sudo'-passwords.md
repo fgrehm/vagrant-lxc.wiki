@@ -75,7 +75,7 @@ $SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/lib/lxc/templates/*
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/share/lxc/templates/*
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/lib/lxc/*
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/share/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -f $HOME/.vagrant.d/boxes/* -- --tarball $HOME/.vagrant.d/boxes/* --auth-key *
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -- --tarball $HOME/.vagrant.d/boxes/*
 
 # vagrant-lxc (shutdown & destroy)
 $SUDO_USER   ALL=(root) NOPASSWD: /bin/rm -rf /var/lib/lxc/*/rootfs/tmp/*
