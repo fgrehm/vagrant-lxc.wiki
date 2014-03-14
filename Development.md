@@ -1,5 +1,11 @@
 If want to develop from your physical machine, just sing that same old song:
 
+Hint:
+you need to have bundler installed, if you don't have it, do:
+```
+gem install bundler
+```
+
 ```shell
 git clone git://github.com/fgrehm/vagrant-lxc.git
 cd vagrant-lxc
@@ -7,11 +13,7 @@ bundle install
 bundle exec rake # to run unit specs
 ```
 
-Hint:
-you need to have bundler installed, if you don't have it, do:
-```
-gem install bundler
-```
+
 
 To run acceptance specs, you'll have to ssh into one of the [development boxes](development/Vagrantfile) and run:
 
