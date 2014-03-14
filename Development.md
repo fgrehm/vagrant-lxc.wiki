@@ -7,6 +7,12 @@ bundle install
 bundle exec rake # to run unit specs
 ```
 
+Hint:
+you need to have bundler installed, if you don't have it, do:
+```
+gem install bundler
+```
+
 To run acceptance specs, you'll have to ssh into one of the [development boxes](development/Vagrantfile) and run:
 
 ```
