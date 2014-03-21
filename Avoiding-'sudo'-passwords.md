@@ -1,6 +1,57 @@
 This plugin requires **a lot** of `sudo`ing since [user namespaces](https://wiki.ubuntu.com/UserNamespace)
 are not supported on mainstream kernels.
 
+Starting with vagrant-lxc 1.0.0 (unreleased) we'll now have a `vagrant lxc sudoers` command that creates a sudoers file with all commands used by the plugin.
+
+If you are using a previous version or want to create it by hand, here's a script that can do the trick for you:
+
+```sh
+#!/bin/bash
+
+if [ "$(id -u)" != "0" ]; then
+    echo "You should run this script as root (sudo)."
+    exit 1
+fi
+
+echo "# lxc
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-ls, /usr/bin/lxc-info, /usr/bin/lxc-attach
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/which lxc-*
+
+# vagrant-lxc (startup)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cat /var/lib/lxc/*, /bin/mkdir -p /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c sed -e '*' -ibak /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c echo '*' >> /var/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-start -d --name *
+
+# vagrant-lxc (create)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/share/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/lib/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/share/lxc/templates/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/lib/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/share/lxc/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -- --tarball $HOME/.vagrant.d/boxes/*
+
+# vagrant-lxc (shutdown & destroy)
+$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm -rf /var/lib/lxc/*/rootfs/tmp/*
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-shutdown --name *
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-stop --name *
+$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-destroy --name *" > /etc/sudoers.d/vagrant-lxc
+
+chmod 440 /etc/sudoers.d/vagrant-lxc
+```
+
+Make the script executable and run it:
+
+```
+chmod a+x lxc-sudoers.sh
+sudo ./lxc-sudoers.sh
+```
+
+-----------------------------------------
+
+# Notes from pre 1.0.0 versions
+
 If you are using Ubuntu 12.04 (or any other OS with sudo < 1.8.4) you
 might be affected by a [bug](http://www.sudo.ws/repos/sudo/file/c158df7cd9d2/NEWS#l523)
 preventing your sudo password to be cached. You can work around the issue by
@@ -45,52 +96,3 @@ end
 
 If you want to set the `sudo_wrapper` globally, just add the code above to your
 `~/.vagrant.d/Vagrantfile`.
-
-## Creating a sudoers file (experimental)
-
-Another option is to create a new `sudo` policy that allows your user to execute commands required by vagrant-lxc. To do so, create the `lxc-sudoers.sh` script:
-
-```bash
-#!/bin/bash
-
-if [ "$(id -u)" != "0" ]; then
-    echo "You should run this script as root (sudo)."
-    exit 1
-fi
-
-echo "# lxc
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-ls, /usr/bin/lxc-info, /usr/bin/lxc-attach
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/which lxc-*
-
-# vagrant-lxc (startup)
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/cat /var/lib/lxc/*, /bin/mkdir -p /var/lib/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c sed -e '*' -ibak /var/lib/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/su root -c echo '*' >> /var/lib/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-start -d --name *
-
-# vagrant-lxc (create)
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/lib/lxc/templates/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/cp $HOME/.vagrant.d/boxes/*/lxc/lxc-template /usr/share/lxc/templates/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/lib/lxc/templates/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm /usr/share/lxc/templates/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/lib/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/chmod +x /usr/share/lxc/*
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-create --template * --name * -- --tarball $HOME/.vagrant.d/boxes/*
-
-# vagrant-lxc (shutdown & destroy)
-$SUDO_USER   ALL=(root) NOPASSWD: /bin/rm -rf /var/lib/lxc/*/rootfs/tmp/*
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-shutdown --name *
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-stop --name *
-$SUDO_USER   ALL=(root) NOPASSWD: /usr/bin/lxc-destroy --name *" > /etc/sudoers.d/vagrant-lxc
-
-chmod 440 /etc/sudoers.d/vagrant-lxc
-```
-
-Make the script executable and run it:
-
-```
-chmod a+x lxc-sudoers.sh
-sudo ./lxc-sudoers.sh
-```
-
-_Eventually this process will be automated by a vagrant-lxc specific command, keep an eye on this [issue]() for updates_
