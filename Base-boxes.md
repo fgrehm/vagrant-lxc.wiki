@@ -1,5 +1,7 @@
 ## Deprecated boxes
 
+_These boxes won't be available once the final 1.0.0 release of the plugin is out. New boxes are available at https://github.com/fgrehm/vagrant-lxc-base-boxes_
+
 | LINK | DESCRIPTION |
 | ---- | ----------- |
 | http://bit.ly/vagrant-lxc-saucy64-2013-10-23 | Ubuntu 13.10 Saucy x86_64 (Puppet 3.?.?) |
@@ -15,8 +17,6 @@
 | http://bit.ly/vagrant-lxc-quantal64-2013-07-12 | Ubuntu 12.10 Quantal x86_64 (Puppet 3.2.2) |
 | http://bit.ly/vagrant-lxc-precise64-2013-09-28 | Ubuntu 12.04 Precise x86_64 (Puppet 3.?.?, Chef ?.?.?) |
 | http://bit.ly/vagrant-lxc-precise64-2013-07-12 | Ubuntu 12.04 Precise x86_64 (Puppet 3.2.2) |
-
-_These boxes won't be available once the final 1.0.0 release of the plugin_
 
 ## Building your own
 
