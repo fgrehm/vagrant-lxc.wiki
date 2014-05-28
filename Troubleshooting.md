@@ -12,20 +12,27 @@ Another way of investigating what's going on under the hood and tracking down if
 lxc-start -n $(cat .vagrant/machines/db/lxc/id)
 ```
 
-
 ## I'm unable to restart containers!
 
-It happened to me quite a few times in the past and it seems that it is related to a bug on linux kernel, so make sure you are using a bug-free kernel (>= 3.5.0-17.28). More information can be found on:
+It can be many things including a bug on specific linux kernel (3.5.0-17.28), so make sure you are using a version different than that one. More information can be found on:
 
 * https://bugzilla.kernel.org/show_bug.cgi?id=47181
 * https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1021471
 * https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1065434
 
-Sometimes the dev boxes I'm using are not able to `lxc-start` containers anymore. Most of the times it was an issue with the arguments I provided to it for customization or the *buggy kernel*. If you run into that, rollback your changes and try to `vagrant reload` the dev box. If it still doesn't work, please file a bug at the [issue tracker](https://github.com/fgrehm/vagrant-lxc/issues).
+The problem might also be related to the additional customizations you are specifying on your `Vagrantfile`, please try creating a container using no custom configs before submitting a bug report.
 
-## I'm using Eclipse to launch vagrant-lxc containers and I'm getting a "There was an error executing ["sudo", "lxc-version"]"
+## I'm hitting errors related to running commands with `sudo` / test-kitchen
 
-See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
+Try commenting out the `Defaults requiretty` line from your `/etc/sudoers` file if it exists as it [has been reported as the cause of pain](https://github.com/fgrehm/vagrant-lxc/issues/281#issuecomment-43416409).
+
+## I'm seeing a "The `lxc` package does not seem to be installed or is not accessible on the PATH." error
+
+Make sure you have the package around and try removing the 'Defaults requiretty' from your sudoers file as as described above.
+
+## I'm [having trouble](https://github.com/fgrehm/vagrant-lxc/issues/158) with [Berkshelf](https://github.com/RiotGames/berkshelf) / [librarian-chef](https://github.com/applicationsonline/librarian-chef)!
+
+Unfortunately it is an issue with [Berkshelf](https://github.com/RiotGames/berkshelf/pull/525) and [librarian](https://github.com/applicationsonline/librarian/issues/151) which causes provisioning to fail.
 
 ## Can't install software on containers!
 
@@ -35,7 +42,6 @@ This seems to be related to some `iptables` rules declared on hosts, see [#94](h
 
 There seems to be an issue with Kernel module loading on vagrant-lxc boxes. See [#104](https://github.com/fgrehm/vagrant-lxc/issues/104) and [this message](http://sourceforge.net/mailarchive/forum.php?thread_name=CAAeCd-Mchd9Ee_zEbUDC4W1MS%2B8kQxSeQ0ybGaidL2rP8w7A5Q%40mail.gmail.com&forum_name=lxc-users) on lxc-users mailing list for more information
 
+## I'm using Eclipse to launch vagrant-lxc containers and I'm getting errors executing lxc commands.
 
-## I'm [having trouble](https://github.com/fgrehm/vagrant-lxc/issues/158) with [Berkshelf](https://github.com/RiotGames/berkshelf) / [librarian-chef](https://github.com/applicationsonline/librarian-chef)!
-
-Unfortunately it is an issue with [Berkshelf](https://github.com/RiotGames/berkshelf/pull/525) and [librarian](https://github.com/applicationsonline/librarian/issues/151) which causes provisioning to fail.
+See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
