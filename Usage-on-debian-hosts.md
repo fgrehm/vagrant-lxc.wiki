@@ -43,6 +43,12 @@ sudo mount /sys/fs/cgroup
 
 There are two ways to set this up depending on whether you want you containers on the same network as the host machine or on a private NAT'ed network.
 
+First make sure that file /etc/lxc/default has set following two options:
+```
+lxc.network.type = veth
+lxc.network.link = lxcbr0
+```
+
 ### Bridging to your host LAN/WAN
 
 Refer to the [Debian wiki](https://wiki.debian.org/LXC/SimpleBridge), substituting lxcbr0 for br0.
