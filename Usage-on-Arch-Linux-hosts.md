@@ -1,6 +1,8 @@
 # WIP
 
-Based on information available at https://wiki.archlinux.org/index.php/User:Ams (for whatever reason it breaks after a machine restart on a VBox VM)
+**for whatever reason it breaks after a machine restart on a VBox VM**
+
+Based on information available at https://wiki.archlinux.org/index.php/User:Ams 
 
 ```sh
 sudo pacman -Sy --noconfirm lxc dnsmasq bridge-utils vagrant
