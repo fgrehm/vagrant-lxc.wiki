@@ -4,6 +4,7 @@ Welcome to the vagrant-lxc wiki!
 * [[Troubleshooting]]
 * [[Development]]
 * [[Base boxes]]
+* [[Usage on Arch Linux Hosts]]
 * [[Usage on Debian Hosts]]
 * [[Usage on Fedora Hosts]]
 * [[Avoiding 'sudo' passwords]]
