@@ -1,6 +1,6 @@
 # WIP
 
-**For whatever reason it breaks after a machine restart on a VBox VM and the container is unable to reach the internet, but we are able to bring it up**
+**For whatever reason it breaks after a machine restart on a VBox VM and the container is unable to reach the internet, but we are able to bring it up and ssh into it**
 
 Based on information available at https://wiki.archlinux.org/index.php/User:Ams 
 
