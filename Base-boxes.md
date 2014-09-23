@@ -1,6 +1,6 @@
 ## Deprecated boxes
 
-_These boxes are no longer available since the final 1.0.0 release of the plugin is out. New boxes are available at https://github.com/fgrehm/vagrant-lxc-base-boxes or at [VagrantCloud](https://vagrantcloud.com/search?provider=lxc)_
+_These boxes are no longer available since the final 1.0.0 release of the plugin. New boxes can be found  at https://github.com/fgrehm/vagrant-lxc-base-boxes or at [VagrantCloud](https://vagrantcloud.com/search?provider=lxc)_
 
 | LINK | DESCRIPTION |
 | ---- | ----------- |
