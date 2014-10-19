@@ -1,7 +1,7 @@
 This plugin requires **a lot** of `sudo`ing since [user namespaces](https://wiki.ubuntu.com/UserNamespace)
 are not supported on mainstream kernels.
 
-Starting with vagrant-lxc 1.0.0 (unreleased) we'll now have a `vagrant lxc sudoers` command that creates a sudoers file with all commands used by the plugin.
+Starting with vagrant-lxc 1.0.0 we'll now have a `vagrant lxc sudoers` command that creates a sudoers file with all commands used by the plugin.
 
 If you are using a previous version or want to create it by hand, here's a script that can do the trick for you:
 
