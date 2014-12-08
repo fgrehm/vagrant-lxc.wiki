@@ -16,7 +16,7 @@ lxc.autodev = true
 STR
 
 cat <<-STR > /etc/netctl/lxcbr0
-escription="Bridge connection"
+Description="Bridge connection"
 Interface=lxcbr0
 Connection=bridge
 BindsToInterfaces=()
