@@ -45,3 +45,13 @@ There seems to be an issue with Kernel module loading on vagrant-lxc boxes. See 
 ## I'm using Eclipse to launch vagrant-lxc containers and I'm getting errors executing lxc commands.
 
 See [#88](https://github.com/fgrehm/vagrant-lxc/issues/88) for more information
+
+## `apt-get update` hangs at 0%
+
+When running `apt-get update` it sits at 0% downloading forever.  This appears to be a problem with MTU sizes.  Try setting this in your Vagrantfile with decreasing MTU sizes until it works:
+
+```ruby
+  config.vm.provider :lxc do |lxc|
+    lxc.customize 'network.mtu','1400'
+  end
+```
