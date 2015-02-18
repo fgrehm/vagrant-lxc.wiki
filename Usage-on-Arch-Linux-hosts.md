@@ -62,4 +62,7 @@ netctl enable lxcbr0
 systemctl enable dnsmasq-lxcbr0
 iptables-save > /etc/iptables/iptables.rules
 systemctl enable iptables
+echo "net.ipv4.ip_forward=1"> /etc/sysctl.d/ip_forward.conf
+sysctl net.ipv4.ip_forward=1
+
 ```
