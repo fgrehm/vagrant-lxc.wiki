@@ -1,4 +1,14 @@
-**DISCLAIMER**: ONLY TESTED ON FEDORA 20
+# Fedora 21
+
+Vagrant and vagrant-lxc are now in yum.
+
+`sudo dnf|yum install vagrant vagrant-libvirt vagrant-lxc`
+
+Read [this blog post](http://blog.obnox.de/vagrant-with-lxc-and-libvirt-reprise/) by the Fedora packager for more info.
+
+# Fedora 20
+
+> **Out of Date**: This page is for Fedora 20 and earlier versions of Vagrant + vagrant-lxc.
 
 _There is a known issue with SSH for some base boxes, please keep an eye on [GH-171](https://github.com/fgrehm/vagrant-lxc/issues/171) for the latest information_
 
