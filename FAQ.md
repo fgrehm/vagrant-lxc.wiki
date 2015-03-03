@@ -4,8 +4,7 @@ Before the 0.3.0 version of this plugin, there used to be a support for specifyi
 
 
 ## Does NFS synced folders work?
-
-I don't have any plans to support it and will behave as a "normal" synced folder so we can share the same settings with VBox machines.
+NFS synced folders work since [v1.0.0.alpha.1](//github.com/fgrehm/vagrant-lxc/blob/master/CHANGELOG.md#100alpha1-apr-06-2014). See [GH-191](//github.com/fgrehm/vagrant-lxc/issues/151) for additional information. You may need to [modify /etc/apparmor.d/lxc/lxc-default](http://technuts.tru.my/2013/08/28/how-to-mount-nfs-in-lxc-container/) to allow NFS access from your LXC container.
 
 
 ## How can I set a static IP for the container?
