@@ -3,7 +3,7 @@
 **This method works with both netctl and systemd-networkd.**
 
 ```
-pacman -S ebtables libvirt
+pacman -Sy --noconfirm ebtables libvirt
 systemctl start libvirtd
 systemctl enable libvirtd
 
