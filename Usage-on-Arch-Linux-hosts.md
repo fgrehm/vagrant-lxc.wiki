@@ -1,8 +1,26 @@
-# WIP
+# Method 1: libvirt
+
+**This method works with both netctl and systemd-networkd.**
+
+```
+pacman -S ebtables libvirt
+systemctl start libvirtd
+systemctl enable libvirtd
+
+cat <<-STR > /etc/lxc/default.conf
+lxc.network.type = veth
+lxc.network.link = lxcbr0
+lxc.network.flags = up
+STR
+```
+
+# Method 2: netctl
 
 **For whatever reason it breaks after a machine restart on a VBox VM and the container is unable to reach the internet, but we are able to bring it up and ssh into it**
 
 Based on information available at https://wiki.archlinux.org/index.php/User:Ams 
+
+**The following will only work in you're using netctl. Before you begin, make sure you're using netctl and not systemd-networkd.**
 
 ```sh
 sudo pacman -Sy --noconfirm lxc dnsmasq bridge-utils vagrant
@@ -51,7 +69,7 @@ PIDFile=/var/run/dnsmasq-lxcbr0.pid
 WantedBy=multi-user.target
 STR
 
-netctl start lxcbr0
+netctl switch-to lxcbr0
 
 dnsmasq -C /etc/dnsmasq-lxcbr0.conf
 
