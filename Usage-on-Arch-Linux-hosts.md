@@ -9,7 +9,7 @@ systemctl enable libvirtd
 
 cat <<-STR > /etc/lxc/default.conf
 lxc.network.type = veth
-lxc.network.link = lxcbr0
+lxc.network.link = virbr0
 lxc.network.flags = up
 STR
 ```
