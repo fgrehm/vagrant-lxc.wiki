@@ -7,7 +7,7 @@
 **Based on instruction here:** https://wiki.archlinux.org/index.php/Systemd-networkd#DHCP_with_two_distinct_IP
 
 Create the bridge interface netdev file:
-```
+```sh
 cat <<-STR > /etc/systemd/network/br0.netdev
 [NetDev]
 Name=br0
@@ -16,7 +16,7 @@ STR
 ```
 
 Create replace your existing network configuration with one using the bridge interface:
-```
+```sh
 cat <<-STR > /etc/systemd/network/en.network
 [Match]
 Name=en*
@@ -27,7 +27,7 @@ STR
 ```
 
 Create the bridge network:
-```
+```sh
 cat <<-STR > /etc/systemd/network/br0.network
 [Match]
 Name=br0
@@ -114,7 +114,7 @@ sysctl net.ipv4.ip_forward=1
 
 *This method worked with both netctl and systemd-networkd, but for some reason it stopped working after a reboot.*
 
-```
+```sh
 pacman -Sy --noconfirm ebtables libvirt
 systemctl start libvirtd
 systemctl enable libvirtd
