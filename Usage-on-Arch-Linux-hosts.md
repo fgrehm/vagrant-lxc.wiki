@@ -1,20 +1,41 @@
-# Method 1: libvirt
+# systemd-netword
 
-**This method works with both netctl and systemd-networkd.**
+**Based on instruction here:** https://wiki.archlinux.org/index.php/Systemd-networkd#DHCP_with_two_distinct_IP
 
+Create the bridge interface netdev file:
 ```
-pacman -Sy --noconfirm ebtables libvirt
-systemctl start libvirtd
-systemctl enable libvirtd
-
-cat <<-STR > /etc/lxc/default.conf
-lxc.network.type = veth
-lxc.network.link = virbr0
-lxc.network.flags = up
+cat <<-STR > /etc/systemd/network/br0.netdev
+[NetDev]
+Name=br0
+Kind=bridge
 STR
 ```
 
-# Method 2: netctl
+Create replace your existing network configuration with one using the bridge interface:
+```
+cat <<-STR > /etc/systemd/network/en.network
+[Match]
+Name=en*
+
+[Network]
+Bridge=br0
+STR
+```
+
+Create the bridge network:
+```
+cat <<-STR > /etc/systemd/network/br0.network
+[Match]
+Name=br0
+
+[Network]
+DHCP=ipv4
+STR
+```
+
+Either reboot or run `sudo systemctl restart systemd-networkd` and everything should work.
+
+# netctl
 
 **For whatever reason it breaks after a machine restart on a VBox VM and the container is unable to reach the internet, but we are able to bring it up and ssh into it**
 
@@ -84,3 +105,20 @@ echo "net.ipv4.ip_forward=1"> /etc/sysctl.d/ip_forward.conf
 sysctl net.ipv4.ip_forward=1
 
 ```
+
+# libvirt
+
+*This method worked with both netctl and systemd-networkd, but for some reason it stopped working after a reboot.*
+
+```
+pacman -Sy --noconfirm ebtables libvirt
+systemctl start libvirtd
+systemctl enable libvirtd
+
+cat <<-STR > /etc/lxc/default.conf
+lxc.network.type = veth
+lxc.network.link = virbr0
+lxc.network.flags = up
+STR
+```
+                                                                                                                                                                                                                                                                                                                            
