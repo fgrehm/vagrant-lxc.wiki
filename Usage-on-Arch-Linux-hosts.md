@@ -37,13 +37,28 @@ DHCP=ipv4
 STR
 ```
 
-Either reboot or run `sudo systemctl restart systemd-networkd` and everything should work.
+Create `/etc/lxc/default.conf`:
+```sh
+cat <<-STR > /etc/lxc/default.conf
+lxc.network.type = veth
+lxc.network.link = virbr0
+lxc.network.flags = up
+lxc.autodev = true
+STR
+```
+
+Either reboot or run:
+```sh
+sudo systemctl restart systemd-networkd
+```
+
+and everything should work.
 
 # netctl
 
 **For whatever reason it breaks after a machine restart on a VBox VM and the container is unable to reach the internet, but we are able to bring it up and ssh into it**
 
-Based on information available at https://wiki.archlinux.org/index.php/User:Ams 
+Based on information available at https://wiki.archlinux.org/index.php/User:Ams
 
 **The following will only work in you're using netctl. Before you begin, make sure you're using netctl and not systemd-networkd.**
 
@@ -123,6 +138,6 @@ cat <<-STR > /etc/lxc/default.conf
 lxc.network.type = veth
 lxc.network.link = virbr0
 lxc.network.flags = up
+lxc.autodev = true
 STR
 ```
-                                                                                                                                                                                                                                                                                                                            
