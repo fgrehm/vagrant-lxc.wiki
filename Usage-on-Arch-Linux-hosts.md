@@ -41,7 +41,7 @@ Create `/etc/lxc/default.conf`:
 ```sh
 cat <<-STR > /etc/lxc/default.conf
 lxc.network.type = veth
-lxc.network.link = virbr0
+lxc.network.link = br0
 lxc.network.flags = up
 lxc.autodev = true
 STR
