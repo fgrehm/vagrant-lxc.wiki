@@ -11,3 +11,4 @@ Welcome to the vagrant-lxc wiki!
 * Usage on Mac / Windows
     * Use one of the boxes available on https://github.com/fgrehm/vagrant-lxc-vbox-hosts
     * Check out this blog post for some ideas: http://the.taoofmac.com/space/HOWTO/Vagrant
+* [USB access for Android development (aka adb)](https://github.com/fgrehm/vagrant-lxc/issues/377)
