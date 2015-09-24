@@ -43,7 +43,7 @@ sudo mount /sys/fs/cgroup
 
 There are two ways to set this up depending on whether you want you containers on the same network as the host machine or on a private NAT'ed network.
 
-First make sure that file /etc/lxc/default has set following two options:
+First make sure that file /etc/lxc/default.conf has set following two options:
 ```
 lxc.network.type = veth
 lxc.network.link = lxcbr0
