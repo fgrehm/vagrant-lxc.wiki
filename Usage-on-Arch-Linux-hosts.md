@@ -1,4 +1,4 @@
-* [systemd-networkd](#systemd-netword)
+* [systemd-networkd](#systemd-networkd)
 * [netctl](#netctl)
 * [libvirt](#libvirt)
 
