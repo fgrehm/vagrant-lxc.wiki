@@ -34,3 +34,8 @@ Please keep in mind that it won't work for *any* IP you pass in, please check [t
 ## How can I build a base box / container?
 
 See the [[Base boxes]] page of this wiki.
+
+
+## Why do I get `Could not chdir to home directory /home/vagrant: Permission denied` when vagrant-lxc attempts to SSH into the guest?
+
+Make sure the user you are running the `vagrant` command as has the ability to access the guest vagrant directory directly (ie. on the host, not the guest). Depending on the host distribution, this might be on a path like `/var/lib/lxc/<some guest>/rootfs/home/vagrant`. If the umask permissions are too tight, you might find the `<some guest>/rootfs` directory permissions are too tight.
