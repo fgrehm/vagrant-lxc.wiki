@@ -31,5 +31,8 @@ Please have a look at [`BOXES.md`](https://github.com/fgrehm/vagrant-lxc/tree/ma
 | [lxc-centos-6.4-2013-10-24](https://dl.dropboxusercontent.com/s/eukkxp5mp2l5h53/lxc-centos6.4-2013-10-24.box) | [CentOS 6.4 (Puppet 3.3.1)](https://github.com/BashtonLtd/centos-vagrant-lxc) |
 | [vagrant-lxc-openmandriva2013.0-x86_64-2013-10-21.box](http://bit.ly/vagrant-lxc-openmandriva2013-0-x86_64-2013-10-21) | Openmandriva2013.0 x86_64 |
 | [vagrant-lxc-rosa-desktop-fresh-r2-2012.1-x86_64-2013-12-24.box](http://bit.ly/vagrant-lxc-rosa-desktop-fresh-r2-2012-1-x86_64-2013-12-24) | ROSA Desktop Fresh R2 release 2012.1 x86_64 |
-
+|[centos-6.x-puppet-3.x](https://app.vagrantup.com/visibilityspots/boxes/centos-6.x-puppet-3.x) | CentOS 6.9 (Final) based lxc container with puppet 3.8.7 provisioner |
+|[centos-6.x-puppet-4.x](https://app.vagrantup.com/visibilityspots/boxes/centos-6.x-puppet-4.x) | CentOS 6.9 (Final) based lxc container with puppet 4.10.7 provisioner |
+|[centos-7.x-puppet-3.x](https://app.vagrantup.com/visibilityspots/boxes/centos-7.x-puppet-3.x) | CentOS Linux release 7.4.1708 (Core)  based lxc container with puppet 3.8.7 provisioner|
+|[centos-7.x-puppet-4.x](https://app.vagrantup.com/visibilityspots/boxes/centos-7.x-puppet-4.x)| CentOS Linux release 7.4.1708 (Core) based lxc container with puppet 4.10.7 provisioner|
 *TODO: Add yours here :)*
