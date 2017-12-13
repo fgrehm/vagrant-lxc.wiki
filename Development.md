@@ -65,3 +65,11 @@ bundle exec vagrant up quantal
 bundle exec vagrant reload quantal
 bundle exec vagrant ssh quantal
 ```
+
+## Running acceptance tests
+
+The acceptance test haven't seen some love in a while and they're not trivial to run. For now, to run them, you have to build a box with [vagrant-lxc-base-boxes](https://github.com/obnoxxx/vagrant-lxc-base-boxes) and then copy it to the path it's expecting at https://github.com/fgrehm/vagrant-lxc/blob/master/vagrant-spec.config.rb#L13 . At the time I'm writing this, it's `<vagrant-lxc-repo-path>/boxes/output/2014-03-21/vagrant-lxc-acceptance-amd64.box`.
+
+Then, run `bundle exec rake spec`. You will likely see some tests fail because the box or the host lacks features such as puppet or NFS. Adjust your box/host accordingly.
+
+Hopefully, this process will be made easier soon.
