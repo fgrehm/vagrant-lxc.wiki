@@ -19,7 +19,7 @@ https://wiki.archlinux.org/index.php/Linux_Containers
 **Modify lxc default template configuration to use the bridge**
 
 ```
-sudo vim cat /etc/lxc/default.conf
+sudo vim /etc/lxc/default.conf
 lxc.net.0.type = veth
 lxc.net.0.link = lxcbr0
 lxc.net.0.flags = up
