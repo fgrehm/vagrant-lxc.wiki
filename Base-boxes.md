@@ -35,5 +35,5 @@ Please have a look at [`BOXES.md`](https://github.com/fgrehm/vagrant-lxc/tree/ma
 |[centos-6.x-puppet-4.x](https://app.vagrantup.com/visibilityspots/boxes/centos-6.x-puppet-4.x) | CentOS 6.9 (Final) based lxc container with puppet 4.10.7 provisioner |
 |[centos-7.x-puppet-3.x](https://app.vagrantup.com/visibilityspots/boxes/centos-7.x-puppet-3.x) | CentOS Linux release 7.4.1708 (Core)  based lxc container with puppet 3.8.7 provisioner|
 |[centos-7.x-puppet-4.x](https://app.vagrantup.com/visibilityspots/boxes/centos-7.x-puppet-4.x)| CentOS Linux release 7.4.1708 (Core) based lxc container with puppet 4.10.7 provisioner|
-|[ubuntu-18.04](https://app.vagrantup.com/rvanlaar/boxes/bionic64-lxc)| Ubuntu 18.04 Bionix 64bits based lxc container|
+|[rvanlaar/bionic64-lxc](https://app.vagrantup.com/rvanlaar/boxes/bionic64-lxc)| Ubuntu 18.04 Bionix 64bits based lxc container|
 *TODO: Add yours here :)*
